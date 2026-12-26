@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: budget-monitor
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --prefix budget-monitor-client && npm run build --prefix budget-monitor-client && npm ci --prefix server
+    startCommand: npm start --prefix server
+    healthCheckPath: /api/v1/health
+    disk:
+      name: budget-monitor-uploads
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22.22.3
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: UPLOAD_DIR
+        value: /var/data/uploads
+      - key: MAX_FILE_SIZE
+        value: "5242880"

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+uploads/
+*.log
+*.err
+test-output*.txt
+test-debug*.js
+Attached Element Context from Integrated.txt
+memory.md.bak
+.DS_Store
+coverage/
