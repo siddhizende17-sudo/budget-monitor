@@ -11,7 +11,7 @@ router.get('/users', getUsers);
 router.post('/users', createUser);
 router.put('/users/:id', updateUser);
 router.delete('/users/:id', deleteUser);
-router.get('/departments', getDepartments);
+router.get('/departments', authenticate, requireRoles('Admin', 'Finance Officer'), getDepartments);
 router.post('/departments', createDepartment);
 router.put('/departments/:id', updateDepartment);
 router.get('/thresholds', getThresholds);
